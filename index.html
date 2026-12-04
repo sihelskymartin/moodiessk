@@ -64,7 +64,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 header nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 header nav a{text-decoration:none;color:var(--rose-d);font-weight:600;font-size:16px;padding:8px 14px;border-radius:999px;background:var(--white);border:1px solid var(--line)}
 header nav a:hover{border-color:var(--rose)}
-header nav a.tel{background:var(--rose);border-color:var(--rose);color:var(--white)}
 
 /* tlačidlá */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:18px;border:2px solid var(--rose);line-height:1.2;white-space:nowrap}
@@ -75,8 +74,6 @@ header nav a.tel{background:var(--rose);border-color:var(--rose);color:var(--whi
 .btn-wa:hover{background:var(--wa-d);border-color:var(--wa-d);color:var(--white)}
 .btn-alt{color:var(--rose-d);background:var(--white)}
 .btn-alt:hover{background:var(--rose-l);color:var(--rose-d)}
-.order{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.order-label{width:100%;font-weight:700;color:var(--rose-d);font-size:16px;margin-bottom:-2px}
 
 /* úvod */
 .hero{padding:16px 0 46px}
@@ -91,8 +88,6 @@ section{padding:52px 0}
 section.alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 h2{font-size:clamp(30px,3.6vw,40px);text-align:center;margin-bottom:10px}
 .sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 30px}
-.center{display:flex;justify-content:center}
-.center .order{justify-content:center}
 
 /* cenník */
 .block{display:grid;grid-template-columns:300px 1fr;background:var(--cream);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:28px}
@@ -139,8 +134,10 @@ h2{font-size:clamp(30px,3.6vw,40px);text-align:center;margin-bottom:10px}
 footer{padding:34px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 footer .quote{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--rose);margin-bottom:6px}
 
-/* lišta s tlačidlami na mobile */
-.callbar{display:none}
+/* lepkavá lišta s tlačidlami (jediné CTA na stránke) */
+body{padding-bottom:86px}
+.callbar{display:flex;justify-content:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(255,250,244,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(80,50,35,.5)}
+.callbar .btn{flex:0 1 240px}
 
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr;gap:22px}
@@ -152,15 +149,13 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:21px;color:va
   .xmas > img{object-position:50% 18%}
 }
 @media (max-width:640px){
-  body{font-size:17px;padding-bottom:84px}
+  body{font-size:17px}
   header .wrap{justify-content:center}
   header nav{justify-content:center}
   header nav a{font-size:15px;padding:7px 12px}
-  header nav a.tel{display:none}
   .logo img{width:180px}
   .hero{padding:10px 0 34px;text-align:center}
   .hero .lead{font-size:18px}
-  .order .btn{flex:1 1 100%}
   section{padding:40px 0}
   .block .in{padding:20px 16px}
   .block h3{font-size:25px}
@@ -172,9 +167,10 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:21px;color:va
   .inside{columns:1}
   .deadline{display:block;text-align:center;border-radius:12px}
   .channels{grid-template-columns:1fr}
-  .callbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,250,244,.97);border-top:1px solid var(--line)}
+  .callbar{gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
   .callbar .btn{flex:1;padding:12px 6px;font-size:15px;gap:6px}
   .callbar .btn svg{width:19px;height:19px}
+  .callbar .num{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -202,7 +198,6 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:21px;color:va
       <a href="#cennik">Cenník</a>
       <a href="#objednavka">Ako objednať</a>
       <a href="#kontakt">Kontakt</a>
-      <a class="tel" href="tel:+421902644206">0902 644 206</a>
     </nav>
   </div>
 </header>
@@ -213,11 +208,6 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:21px;color:va
       <div>
         <h1 id="h1">Ručne pečené cookies a&nbsp;koláčiky z&nbsp;Banskej Bystrice</h1>
         <p class="lead">E-shop pripravujeme. Zatiaľ objednávajte telefonicky alebo nám napíšte.</p>
-        <div class="order">
-          <a class="btn btn-main" href="tel:+421902644206"><svg><use href="#i-tel"/></svg>Zavolať 0902 644 206</a>
-          <a class="btn btn-wa" href="https://wa.me/421902644206?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-          <a class="btn btn-alt" href="https://ig.me/m/moodies.sk"><svg><use href="#i-ig"/></svg>Instagram</a>
-        </div>
       </div>
       <figure>
         <img src="img/cookies-stoh.webp" alt="Stoh rozlomených plnených cookies, v pozadí fľaša mlieka" width="900" height="1125" fetchpriority="high">
@@ -252,12 +242,6 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:21px;color:va
             <li>vianočný stromček</li>
             <li>pomarančové hrudky</li>
           </ul>
-          <div class="order">
-            <span class="order-label">Objednať krabičku:</span>
-            <a class="btn btn-main" href="tel:+421902644206"><svg><use href="#i-tel"/></svg>Zavolať</a>
-            <a class="btn btn-wa" href="https://wa.me/421902644206?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5%20viano%C4%8Dn%C3%BA%20mix%20krabi%C4%8Dku"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-            <a class="btn btn-alt" href="https://ig.me/m/moodies.sk"><svg><use href="#i-ig"/></svg>Instagram</a>
-          </div>
         </div>
       </div>
       <!-- koniec SEZÓNA -->
@@ -271,12 +255,6 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:21px;color:va
             <div class="price"><span class="w">10 × 120 g</span><span class="p">32,00 €</span><span class="one">1 kus za 3,50 €</span><span class="n">s plnkou alebo bez</span></div>
             <div class="price"><span class="w">10 × 80 g</span><span class="p">25,00 €</span><span class="n">s plnkou alebo bez</span></div>
             <div class="price"><span class="w">10 × 60 g</span><span class="p">20,00 €</span><span class="n">len bez plnky</span></div>
-          </div>
-          <div class="order">
-            <span class="order-label">Objednať cookies:</span>
-            <a class="btn btn-main" href="tel:+421902644206"><svg><use href="#i-tel"/></svg>Zavolať</a>
-            <a class="btn btn-wa" href="https://wa.me/421902644206?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5%20cookies"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-            <a class="btn btn-alt" href="https://ig.me/m/moodies.sk"><svg><use href="#i-ig"/></svg>Instagram</a>
           </div>
 
           <p style="margin:26px 0 4px;color:var(--ink)"><b>Druhy cookies</b></p>
@@ -312,13 +290,6 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:21px;color:va
         <li><h3>Povedzte, čo chcete</h3><p>Druh, množstvo a&nbsp;kedy to potrebujete.</p></li>
         <li><h3>Prevezmite si to</h3><p>Osobne po dohode alebo vám to privezieme po Banskej Bystrici.</p></li>
       </ol>
-      <div class="center">
-        <div class="order">
-          <a class="btn btn-main" href="tel:+421902644206"><svg><use href="#i-tel"/></svg>Zavolať 0902 644 206</a>
-          <a class="btn btn-wa" href="https://wa.me/421902644206?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-          <a class="btn btn-alt" href="https://ig.me/m/moodies.sk"><svg><use href="#i-ig"/></svg>Instagram</a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -359,7 +330,7 @@ footer .quote{font-family:var(--serif);font-style:italic;font-size:21px;color:va
 </footer>
 
 <div class="callbar">
-  <a class="btn btn-main" href="tel:+421902644206"><svg><use href="#i-tel"/></svg>Zavolať</a>
+  <a class="btn btn-main" href="tel:+421902644206"><svg><use href="#i-tel"/></svg>Zavolať<span class="num">&nbsp;0902 644 206</span></a>
   <a class="btn btn-wa" href="https://wa.me/421902644206?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5"><svg><use href="#i-wa"/></svg>WhatsApp</a>
   <a class="btn btn-alt" href="https://ig.me/m/moodies.sk"><svg><use href="#i-ig"/></svg>Instagram</a>
 </div>
