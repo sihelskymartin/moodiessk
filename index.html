@@ -54,7 +54,9 @@ p{margin:0 0 1em}
 .notice{background:var(--rose-l);color:var(--rose-d);text-align:center;font-size:16px;padding:10px 16px}
 .notice b{font-weight:700}
 .notice a{color:inherit;font-weight:700}
-.notice [data-until]{color:var(--xmas)}
+[hidden]{display:none!important}
+.notice .season{color:var(--xmas)}
+.deadline.after{background:var(--rose-l);color:var(--xmas)}
 
 /* hlavička */
 header{padding:20px 0 6px}
@@ -185,7 +187,8 @@ body{padding-bottom:86px}
 
 <div class="notice">
   <!-- SEZÓNA Vianoce 2026: po dátume skript nechá len bežný text -->
-  <span data-until="2026-12-13"><b>Vianočné objednávky uzatvárame 12.&nbsp;12.&nbsp;2026.</b> <a href="#vianoce">Cenník</a></span>
+  <span class="season" data-until="2026-12-13"><b>Vianočné objednávky uzatvárame 12.&nbsp;12.&nbsp;2026.</b> <a href="#vianoce">Cenník</a></span>
+  <span class="season" data-from="2026-12-13" data-until="2026-12-27" hidden><b>Na Vianoce už nové objednávky nestíhame.</b> Ak niečo potrebujete, ozvite sa a&nbsp;skúsime sa dohodnúť.</span>
   <span class="notice-default" hidden><b>E-shop pripravujeme.</b> Zatiaľ objednávajte telefonicky alebo správou.</span>
 </div>
 
@@ -219,12 +222,13 @@ body{padding-bottom:86px}
       <p class="sub">Všetky ceny sú konečné, s&nbsp;DPH.</p>
 
       <!-- SEZÓNA Vianoce 2026: po sviatkoch celý blok zmazať -->
-      <div class="block xmas" id="vianoce">
+      <div class="block xmas" id="vianoce" data-until="2026-12-27">
         <img src="img/vianocne-krabicky.webp" alt="Biele krabičky s okienkom plné vianočných koláčikov" width="640" height="858" loading="lazy">
         <div class="in">
           <h3>Vianočné mix krabičky</h3>
           <p>Sedem druhov domácich koláčikov v&nbsp;jednej krabičke.</p>
           <div class="deadline" data-until="2026-12-13">Objednávky uzatvárame 12.&nbsp;12.&nbsp;2026</div>
+          <div class="deadline after" data-from="2026-12-13" hidden>Na Vianoce už nové objednávky nestíhame. Ozvite sa, skúsime sa dohodnúť.</div>
           <div class="prices">
             <div class="price"><span class="w">400 g</span><span class="p">19,80 €</span></div>
             <div class="price"><span class="w">650 g</span><span class="p">28,80 €</span></div>
@@ -331,9 +335,17 @@ body{padding-bottom:86px}
 </div>
 
 <script>
-/* SEZÓNA: po dátume v data-until skryje sezónne prvky a v pruhu ukáže bežný text */
-document.querySelectorAll('[data-until]').forEach(function(el){if(new Date()>=new Date(el.dataset.until+'T00:00:00'))el.remove();});
-if(!document.querySelector('.notice [data-until]'))document.querySelector('.notice-default').hidden=false;
+/* SEZÓNA: prvok s data-from / data-until je vidieť len v tom období (od vrátane, do bez).
+   Náhľad iného dňa: ?datum=2026-12-15 */
+(function(){
+  function d(x){return new Date(x+'T00:00:00');}
+  var q=new URLSearchParams(location.search).get('datum'), now=q?d(q):new Date();
+  document.querySelectorAll('[data-from],[data-until]').forEach(function(el){
+    var ok=(!el.dataset.from||now>=d(el.dataset.from))&&(!el.dataset.until||now<d(el.dataset.until));
+    if(ok)el.hidden=false;else el.remove();
+  });
+  if(!document.querySelector('.notice .season'))document.querySelector('.notice-default').hidden=false;
+})();
 </script>
 </body>
 </html>
