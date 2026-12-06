@@ -116,6 +116,12 @@ section{padding:88px 0}
 .price .p{display:block;font:34px/1.15 var(--serif);margin:6px 0 2px}
 .price .n{display:block;font-size:14px;color:var(--muted)}
 .price .one{display:block;font-size:14px;font-weight:600;color:var(--rose-d)}
+.prices.cookies{align-items:start}
+.price.list{text-align:left;padding:16px 18px 10px}
+.pl{list-style:none;margin:10px 0 0;padding:0}
+.pl li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.pl span{font-size:14.5px;font-weight:600;white-space:nowrap}
+.pl b{font:24px/1.15 var(--serif);font-weight:normal;white-space:nowrap}
 .inside{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .inside li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
 .note{font-size:15.5px;color:var(--muted);margin:16px 0 0}
@@ -204,6 +210,8 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
   .price{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:12px 16px;gap:0 12px}
   .price .w,.price .n,.price .one{grid-column:1}
   .price .p{grid-column:2;grid-row:1 / span 3;font-size:28px;margin:0}
+  .price.list{display:block;padding:14px 16px 6px}
+  .pl b{font-size:28px}
   .kinds{grid-template-columns:1fr;gap:18px}
   .kinds img{aspect-ratio:4/3}
   .kinds .t{padding:18px 20px 20px}
@@ -324,12 +332,12 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
         <div class="in">
           <span class="kicker">Celý rok</span>
           <h3>Cookies</h3>
-          <p>Ceny sú za balenie 10 kusov. Veľkú 120 g cookie kúpite aj po kuse.</p>
-          <p class="mix"><b>Druhy si v balení namiešate podľa seba.</b> Napríklad 2 jahodové, 3 pistáciové a 5 orieškovo-karamelových.</p>
-          <div class="prices">
-            <div class="price"><span class="w">10 × 120 g</span><span class="p">32,00 €</span><span class="one">1 kus za 3,50 €</span><span class="n">s plnkou alebo bez</span></div>
-            <div class="price"><span class="w">10 × 80 g</span><span class="p">25,00 €</span><span class="n">s plnkou alebo bez</span></div>
-            <div class="price"><span class="w">10 × 60 g</span><span class="p">20,00 €</span><span class="n">len bez plnky</span></div>
+          <p>Predávame ich v&nbsp;baleniach po 8 kusov. Veľkú 120 g cookie kúpite aj po 4 kusoch alebo po jednej.</p>
+          <p class="mix"><b>Druhy si v balení namiešate podľa seba.</b> Napríklad 2 jahodové, 3 pistáciové a 3 orieškovo-karamelové.</p>
+          <div class="prices cookies">
+            <div class="price list"><span class="w">120 g</span><span class="n">s plnkou alebo bez</span><ul class="pl"><li><span>1 kus</span><b>3,50 €</b></li><li><span>4 kusy</span><b>13,50 €</b></li><li><span>8 kusov</span><b>26,00 €</b></li></ul></div>
+            <div class="price list"><span class="w">80 g</span><span class="n">s plnkou alebo bez</span><ul class="pl"><li><span>8 kusov</span><b>20,00 €</b></li></ul></div>
+            <div class="price list"><span class="w">60 g</span><span class="n">len bez plnky</span><ul class="pl"><li><span>8 kusov</span><b>16,00 €</b></li></ul></div>
           </div>
           <p class="note">Plnku si vyberiete pri 80 g a 120 g. Ostatné druhy sú bez plnky.</p>
         </div>
