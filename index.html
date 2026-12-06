@@ -31,7 +31,7 @@
   "email": "objednavky@moodies.sk",
   "address": {"@type": "PostalAddress", "addressLocality": "Banská Bystrica", "addressCountry": "SK"},
   "sameAs": ["https://www.instagram.com/moodies.sk/", "https://www.facebook.com/moodies.sk"],
-  "parentOrganization": {"@type": "Organization", "name": "MAUZI s.r.o.", "taxID": "55565875"}
+  "parentOrganization": {"@type": "Organization", "name": "MAUZI s.r.o.", "taxID": "55565875", "vatID": "SK2122039326", "address": {"@type": "PostalAddress", "streetAddress": "Družby 14954/5A", "postalCode": "974 04", "addressLocality": "Banská Bystrica", "addressCountry": "SK"}}
 }
 </script>
 <style>
@@ -101,6 +101,7 @@ section{padding:88px 0}
 .offer{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -40px rgba(60,40,30,.35);margin-bottom:40px}
 .offer > .pic{position:relative;min-height:100%}
 .offer > .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.offer > .pic img.top{object-position:50% 15%}
 .offer.wide{grid-template-columns:1fr}
 .offer.wide > .pic img{position:static;display:block;height:auto;aspect-ratio:1323/650}
 .offer .in{padding:44px 44px 40px}
@@ -182,6 +183,7 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
   .ch,.channels .ch:nth-child(n+4){grid-column:auto}
   .channels .ch.mail{grid-column:1 / -1}
 }
+@media (max-width:900px){.callbar .num{display:none}}
 @media (max-width:640px){
   body{font-size:17px;padding-bottom:84px}
   header{padding:14px 0}
@@ -211,7 +213,9 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
   .ch{padding:18px}
   .ch span{font-size:17px}
   .callbar{left:10px;right:10px;bottom:10px;transform:none;border-radius:22px;padding:7px}
-  .callbar .btn{flex:1;padding:12px 6px;font-size:15px;gap:6px}
+  .callbar{gap:6px}
+  .callbar .btn{flex:1;flex-direction:column;gap:3px;padding:8px 2px 7px;border-radius:16px;font-size:13px;min-width:0}
+  .callbar .btn svg{width:21px;height:21px}
   .callbar .num{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -316,7 +320,7 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
       <!-- koniec SEZÓNA -->
 
       <article class="offer">
-        <div class="pic"><img src="img/cookies-druhy.webp" alt="Rôzne druhy cookies na papieri na pečenie" width="640" height="783" loading="lazy"></div>
+        <div class="pic"><img class="top" src="img/cookies-zabalene.webp" alt="Cookies jednotlivo balené v celofáne so samolepkou Moodies a krabice s logom" width="900" height="903" loading="lazy"></div>
         <div class="in">
           <span class="kicker">Celý rok</span>
           <h3>Cookies</h3>
@@ -384,7 +388,7 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
         <a class="ch" href="https://www.instagram.com/moodies.sk/" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><div><small>Instagram</small><span>moodies.sk</span></div></a>
         <a class="ch" href="https://www.facebook.com/moodies.sk" rel="noopener"><span class="ic"><svg><use href="#i-fb"/></svg></span><div><small>Facebook</small><span>moodies.sk</span></div></a>
       </div>
-      <p class="company">MAUZI s.r.o., Okružná 13847/17, 974 04 Banská Bystrica, IČO 55565875</p>
+      <p class="company">MAUZI s.r.o., Družby 14954/5A, 974 04 Banská Bystrica<br>IČO 55565875 · DIČ 2122039326 · IČ DPH SK2122039326</p>
     </div>
   </section>
 </main>
@@ -398,6 +402,7 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
   <a class="btn btn-main" href="tel:+421902644206"><svg><use href="#i-tel"/></svg>Zavolať<span class="num">&nbsp;0902 644 206</span></a>
   <a class="btn btn-wa" href="https://wa.me/421902644206?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5"><svg><use href="#i-wa"/></svg>WhatsApp</a>
   <a class="btn btn-alt" href="https://ig.me/m/moodies.sk"><svg><use href="#i-ig"/></svg>Instagram</a>
+  <a class="btn btn-alt" href="mailto:objednavky@moodies.sk?subject=Objedn%C3%A1vka"><svg><use href="#i-mail"/></svg>E-mail</a>
 </div>
 
 <script>
