@@ -28,6 +28,7 @@
   "logo": "https://www.moodies.sk/img/logo.svg",
   "image": "https://www.moodies.sk/img/og.jpg",
   "telephone": "+421902644206",
+  "email": "objednavky@moodies.sk",
   "address": {"@type": "PostalAddress", "addressLocality": "Banská Bystrica", "addressCountry": "SK"},
   "sameAs": ["https://www.instagram.com/moodies.sk/", "https://www.facebook.com/moodies.sk"],
   "parentOrganization": {"@type": "Organization", "name": "MAUZI s.r.o.", "taxID": "55565875"}
@@ -100,6 +101,8 @@ section{padding:88px 0}
 .offer{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -40px rgba(60,40,30,.35);margin-bottom:40px}
 .offer > .pic{position:relative;min-height:100%}
 .offer > .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.offer.wide{grid-template-columns:1fr}
+.offer.wide > .pic img{position:static;display:block;height:auto;aspect-ratio:1323/650}
 .offer .in{padding:44px 44px 40px}
 .offer h3{font-size:34px;margin-bottom:8px}
 .offer .in > p{color:var(--muted)}
@@ -123,12 +126,15 @@ section{padding:88px 0}
 .kinds-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:8px 0 22px;flex-wrap:wrap}
 .kinds-head h3{font-size:30px}
 .kinds-head p{margin:0;color:var(--muted);font-size:15.5px}
-.kinds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.kinds li{background:var(--card);border-radius:16px 16px 16px 16px;padding:20px 20px 18px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.kinds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kinds li{background:var(--card);border-radius:18px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .kinds li:hover{transform:translateY(-3px);box-shadow:0 18px 34px -26px rgba(60,40,30,.5)}
-.kinds b{display:block;font:20px/1.25 var(--serif);font-weight:normal;margin-bottom:4px}
-.kinds em{display:block;font-size:15px;color:var(--muted)}
-.kinds span{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--rose-d);background:var(--rose-l);border-radius:999px;padding:4px 10px}
+.kinds img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--line)}
+.kinds .t{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.kinds b{display:block;font:24px/1.2 var(--serif);font-weight:normal;margin-bottom:4px}
+.kinds em{display:block;font:italic 16px/1.35 var(--serif);color:var(--rose-d)}
+.kinds p{margin:12px 0 16px;font-size:15px;line-height:1.6;color:var(--muted)}
+.kinds span{align-self:flex-start;margin-top:auto;font-size:13px;font-weight:600;color:var(--rose-d);background:var(--rose-l);border-radius:999px;padding:4px 10px}
 .kinds span.only{background:var(--olive-l);color:var(--olive)}
 
 /* ako objednať */
@@ -140,7 +146,9 @@ section{padding:88px 0}
 
 /* kontakt */
 .contact{background:var(--card)}
-.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.channels{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.ch{grid-column:span 2}
+.channels .ch:nth-child(n+4){grid-column:span 3}
 .ch{display:flex;flex-direction:column;gap:14px;background:var(--bg);border-radius:var(--r);padding:24px;text-decoration:none;color:var(--ink);transition:transform .2s,background .2s}
 .ch:hover{transform:translateY(-3px);background:var(--rose-l);color:var(--ink)}
 .ch .ic{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--rose-d)}
@@ -169,9 +177,10 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
   .offer{grid-template-columns:1fr}
   .offer > .pic{min-height:0}
   .offer > .pic img{position:static;aspect-ratio:16/10}
-  .xmas .pic img{object-position:50% 18%}
   .kinds{grid-template-columns:1fr 1fr}
   .channels{grid-template-columns:1fr 1fr}
+  .ch,.channels .ch:nth-child(n+4){grid-column:auto}
+  .channels .ch.mail{grid-column:1 / -1}
 }
 @media (max-width:640px){
   body{font-size:17px;padding-bottom:84px}
@@ -193,10 +202,10 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
   .price{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:12px 16px;gap:0 12px}
   .price .w,.price .n,.price .one{grid-column:1}
   .price .p{grid-column:2;grid-row:1 / span 3;font-size:28px;margin:0}
-  .kinds{grid-template-columns:1fr;gap:8px}
-  .kinds li{padding:14px 16px}
-  .kinds b{font-size:19px}
-  .kinds span{margin-top:6px}
+  .kinds{grid-template-columns:1fr;gap:18px}
+  .kinds img{aspect-ratio:4/3}
+  .kinds .t{padding:18px 20px 20px}
+  .kinds b{font-size:23px}
   .steps{grid-template-columns:1fr;gap:30px}
   .channels{grid-template-columns:1fr 1fr;gap:10px}
   .ch{padding:18px}
@@ -219,6 +228,7 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
   <symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.5-2-1-.9.8c-1-.4-2.4-1.8-2.8-2.8l.8-.9-1-2z"/></g></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></g></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></symbol>
 </svg>
 
@@ -277,8 +287,8 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
       </div>
 
       <!-- SEZÓNA Vianoce 2026: od 27. 12. sa skryje, po sviatkoch zmazať -->
-      <article class="offer xmas" id="vianoce" data-until="2026-12-27">
-        <div class="pic"><img src="img/vianocne-krabicky.webp" alt="Biele krabičky s okienkom plné vianočných koláčikov" width="640" height="858" loading="lazy"></div>
+      <article class="offer xmas wide" id="vianoce" data-until="2026-12-27">
+        <div class="pic"><img src="img/vianocny-mix-trojfoto.webp" alt="Biele krabičky s vianočným mixom, plechy s koláčikmi v dielni a tanier s koláčikmi na stole" width="1323" height="650" loading="lazy"></div>
         <div class="in">
           <span class="kicker">Vianoce 2026</span>
           <h3>Vianočné mix krabičky</h3>
@@ -326,21 +336,21 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
         <p>15 chutí, v balení ich môžete kombinovať</p>
       </div>
       <ul class="kinds">
-        <li><b>Pistáciová</b><em>zelené zlato v lahodnom prevedení</em><span>aj s plnkou: pistáciový krém</span></li>
-        <li><b>Orieškovo-karamelová</b><em>láska na prvé zahryznutie</em><span>aj s plnkou: domáci karamel</span></li>
-        <li><b>Amaretto</b><em>dokonalý duet mandlí a horkej čokolády</em><span>aj s plnkou: mandľový krém</span></li>
-        <li><b>Raffaello</b><em>krémová elegancia v každom kúsku</em><span>aj s plnkou: kokosové maslo</span></li>
-        <li><b>Red velvet</b><em>exkluzívna lahôdka s neodolateľnou krémovosťou</em><span>aj s plnkou: krémový syr</span></li>
-        <li><b>Mrkvovo-oriešková</b><em>lahodný zážitok v každom súste</em><span>aj s plnkou</span></li>
-        <li><b>Arašidovo-čokoládová</b><em>čokoládový raj s arašidovým prekvapením</em><span class="only">len s plnkou: arašidové maslo</span></li>
-        <li><b>Jablkovo-škoricová</b><em>škoricový sen plný pečených jabĺk</em><span class="only">len s plnkou: pečené jablko</span></li>
-        <li><b>Jahodová</b><em>chuť leta v každom súste</em></li>
-        <li><b>Oreo</b><em>splnený Oreo sen</em></li>
-        <li><b>Triple choco</b><em>trojitá dávka čokoládového potešenia</em></li>
-        <li><b>Mramor</b><em>dvojitá čokoládová dokonalosť</em></li>
-        <li><b>Brusnicovo-ovsená</b><em>harmónia chutí a textúr</em></li>
-        <li><b>Party</b><em>farby dúhy v každom súste</em></li>
-        <li><b>Monster</b><em>limitovaná, len na Halloween</em></li>
+        <li><img src="img/cookies/pistaciova.webp" alt="Pistáciové cookies v stohu" width="600" height="600" loading="lazy"><div class="t"><b>Pistáciová</b><em>zelené zlato v lahodnom prevedení</em><p>Bohaté vanilkové cookies, v ktorých sa ukrývajú chrumkavé kúsky pistácií a lahodná biela belgická čokoláda. No skutočný zážitok prichádza v momente, keď sa do nich zahryznete – vo vnútri vás čaká nálož čistého pistáciového krému, ktorý sa rozplýva na jazyku. Oriešková chuť pistácií v spojení s čokoládou vytvára dokonalú harmóniu, ktorú si zamilujú deti aj dospelí.</p><span>aj s plnkou: pistáciový krém</span></div></li>
+        <li><img src="img/cookies/orieskovo-karamelova.webp" alt="Orieškovo-karamelová cookie s vlašskými orechmi" width="600" height="600" loading="lazy"><div class="t"><b>Orieškovo-karamelová</b><em>láska na prvé zahryznutie</em><p>Mega chrumkavé vanilkové cookies, v ktorých sa snúbia vlašské orechy a horká belgická čokoláda, plnené sladkým domácim karamelom. A aby toho nebolo málo, navrch sme pridali kvapku karamelu a chrumkavé pečené orechy. Každé sústo je dokonalým spojením orechovej chrumkavosti, čokoládovej intenzity a karamelovej jemnosti – jednoducho láska na prvé zahryznutie!</p><span>aj s plnkou: domáci karamel</span></div></li>
+        <li><img src="img/cookies/amaretto.webp" alt="Amaretto cookies s amaretto sušienkou navrchu" width="600" height="600" loading="lazy"><div class="t"><b>Amaretto</b><em>dokonalý duet mandlí a horkej čokolády</em><p>Lahodné vanilkové cookies, ktoré spájajú eleganciu mandlí, krehkosť talianskych amaretto sušienok a intenzitu horkej belgickej čokolády. Ich srdce ukrýva jemný mandľový krém, zatiaľ čo povrch zdobia chrumkavé pečené mandle. Dokonalá harmónia chutí, ktorá sa nádherne dopĺňa so šálkou pravého talianskeho espressa – no rovnako si ich vychutnáte aj bez nej.</p><span>aj s plnkou: mandľový krém</span></div></li>
+        <li><img src="img/cookies/raffaello.webp" alt="Stoh Raffaello cookies, horné rozlomené s kokosovou plnkou" width="600" height="600" loading="lazy"><div class="t"><b>Raffaello</b><em>krémová elegancia v každom kúsku</em><p>Predstavte si obrovské vanilkové cookies, ktoré sú plné chrumkavých mandlí, lahodnej bielej belgickej čokolády a voňavého kokosu. A keď sa do nich zahryznete, čaká vás bohaté kokosové maslové srdce, ktoré sa rozplýva na jazyku. Exkluzívna kombinácia chutí, ktorá vás prenesie do sveta jemnej elegancie a sladkého pôžitku.</p><span>aj s plnkou: kokosové maslo</span></div></li>
+        <li><img src="img/cookies/red-velvet.webp" alt="Stoh red velvet cookies prekladaných papierom" width="600" height="600" loading="lazy"><div class="t"><b>Red velvet</b><em>exkluzívna lahôdka s neodolateľnou krémovosťou</em><p>Naša maslová červená cookies je výnimočným zážitkom pre všetkých milovníkov jemných, krémových dezertov. Dekadentné cesto plné belgickej bielej čokolády ukrýva v strede lahodnú náplň z krémového syra, ktorá dokonale vyvažuje sladkosť sušienky. Kombinácia bohatého kakaového základu, jemného syra a krémovej bielej čokolády vytvára chuťovú harmóniu, ktorej neodoláte.</p><span>aj s plnkou: krémový syr</span></div></li>
+        <li><img src="img/cookies/mrkvovo-orieskova.webp" alt="Rozlomená mrkvovo-oriešková cookie s plnkou" width="600" height="600" loading="lazy"><div class="t"><b>Mrkvovo-oriešková</b><em>lahodný zážitok v každom súste</em><p>Táto úžasná, vláčna cookies je plná jemnej, sladkej chuti mrkvy, chrumkavých vlašských orechov a bielej čokolády. Cejlónska škorica pridáva dotyk tepla a zaujímavej hĺbky. Tradičná chuť mrkvového koláča ukrytá v našich výnimočných cookies, ktoré vás prekvapia bohatou a lahodnou chuťou. Kombinácia mrkvy a orechov je ideálnym spôsobom, ako si vychutnať sladký moment počas dňa.</p><span>aj s plnkou</span></div></li>
+        <li><img src="img/cookies/arasidovo-cokoladova.webp" alt="Rozlomená čokoládová cookie s arašidovým maslom" width="600" height="600" loading="lazy"><div class="t"><b>Arašidovo-čokoládová</b><em>čokoládový raj s arašidovým prekvapením</em><p>Tieto lahodné čokoládové maslové cookies sú plné mliečnej belgickej čokolády a naplnené krémovým arašidovým maslom. Dekadentné čokoládové cesto v spojení s intenzívnou mliečnou čokoládou a jemnými špirálami arašidového masla vám prinesie to najlepšie z oboch svetov – čokolády a arašidov. Perfektná voľba pre každého milovníka čokolády, ktorý si chce dopriať sladké potešenie.</p><span class="only">len s plnkou: arašidové maslo</span></div></li>
+        <li><img src="img/cookies/jablkovo-skoricova.webp" alt="Stoh jablkovo-škoricových cookies pri pohári mlieka" width="600" height="600" loading="lazy"><div class="t"><b>Jablkovo-škoricová</b><em>škoricový sen plný pečených jabĺk</em><p>Jemné maslové cookies plné kúskov škoricových sušienok, bielej belgickej čokolády a obohatené o cejlónsku škoricu. Tieto cookies sú naplnené lahodným pečeným jablkom so škoricou, ktoré vytvára dokonalú rovnováhu medzi ovocím a korením. Doťuknuté trblietavým posypom škoricového cukru – maslové, voňavé a plné chutí, ktoré pripomínajú babičkinu záhradu.</p><span class="only">len s plnkou: pečené jablko</span></div></li>
+        <li><img src="img/cookies/jahodova.webp" alt="Jahodové cookies s lyofilizovanými jahodami" width="600" height="600" loading="lazy"><div class="t"><b>Jahodová</b><em>chuť leta v každom súste</em><p>Úžasné maslové cookies plné voňavých lyofilizovaných jahôd vám prinesú pocit, akoby ste si práve odhryzli čerstvú jahodu zo záhrady. Spojenie jemnej bielej čokolády, krémového syra a šťavnatej jahodovej chuti pripomína lahodný jahodový džem so smotanovým nádychom. Každé sústo je mäkké, ovocné a sladké – ako letné popoludnie na vidieku.</p></div></li>
+        <li><img src="img/cookies/oreo.webp" alt="Oreo cookies, jedna rozlomená" width="600" height="600" loading="lazy"><div class="t"><b>Oreo</b><em>splnený Oreo sen</em><p>Lahodná vanilková cookies preplnená chrumkavými kúskami Oreo sušienok a bielou belgickou čokoládou. Každé sústo je dokonalou kombináciou jemnosti, chrumkavosti a krémovej čokoládovej sladkosti. Extra plná, voňavá a neodolateľná – so šálkou mlieka tvoria nerozlučnú dvojicu!</p></div></li>
+        <li><img src="img/cookies/triple-choco.webp" alt="Stoh triple choco cookies pri fľaši mlieka" width="600" height="600" loading="lazy"><div class="t"><b>Triple choco</b><em>trojitá dávka čokoládového potešenia</em><p>Jedna cookies, tri druhy čokolády a dokonalá harmónia chutí. Bohaté kakaové cesto je doslova plné kúskov bielej, mliečnej a horkej belgickej čokolády, ktoré sa rozplývajú pri každom zahryznutí. Jemné, maslové a neodolateľne čokoládové – toto je sen pre každého milovníka čokolády. Jedno sústo vám určite nebude stačiť!</p></div></li>
+        <li><img src="img/cookies/mramor.webp" alt="Rozlomená mramorová cookie z vanilkového a čokoládového cesta" width="600" height="600" loading="lazy"><div class="t"><b>Mramor</b><em>dvojitá čokoládová dokonalosť v jednej cookie</em><p>Nechajte sa uniesť kombináciou vanilkového maslového cesta plného horkej čokolády a čokoládového cesta s kúskami bielej a mliečnej čokolády. Táto cookies spája to najlepšie z oboch svetov – jemnú vanilkovú sladkosť a intenzívnu čokoládovú dekadenciu. Každé sústo je dokonale vyvážené pre všetkých, ktorí milujú bohatú, vrstvenú chuť pravej čokolády.</p></div></li>
+        <li><img src="img/cookies/brusnicovo-ovsena.webp" alt="Stoh brusnicovo-ovsených cookies" width="600" height="600" loading="lazy"><div class="t"><b>Brusnicovo-ovsená</b><em>skvostná harmónia chutí a textúr</em><p>Tieto obrovské cookies sú naplnené jemnými ovsenými vločkami, sušenými brusnicami, pekanovými orechmi a bielou čokoládou. Zlatohnedé ovsené vločky vytvárajú chrumkavý povrch, zatiaľ čo vnútro je mäkké a plné pečených brusníc, bielej čokolády a chrumkavých pekanov. Maslové, bohaté a očarujúce – spojenie sladkých brusníc, jemnej bielej čokolády a chrumkavých orechov ponúka jedinečný chuťový zážitok.</p></div></li>
+        <li><img src="img/cookies/party.webp" alt="Party cookies s farebnými lentilkami a marshmallow" width="600" height="600" loading="lazy"><div class="t"><b>Party</b><em>farby dúhy, sladkosť a radosť v každom súste!</em><p>Obrovská maslová cookies plná farebných lentiliek, ktoré vám vyčaria úsmev na tvári. Každé sústo je kombináciou jemného cesta, mliečnej čokolády a ťahavého marshmallow, ktorý dodáva tú pravú sladkú bodku. Chrumkavé, hravé a neskutočne lahodné – presne také, aké majú byť cookies na každú skvelú párty!</p></div></li>
+        <li><img src="img/cookies/monster.webp" alt="Zelené monster cookies s očami a kúskami Oreo" width="600" height="600" loading="lazy"><div class="t"><b>Monster</b><em>Halloweenska špecialita, ktorá vás dostane!</em><p>Tieto limitované Halloween cookies sú plné prekvapení! Maslové cesto, naše mini domáce cookies, chrumkavé Oreo sušienky a lahodná biela a mliečna čokoláda vytvárajú dokonalú kombináciu chutí. No to najlepšie? Svietiace oči, ktoré dodávajú každej cookies hravý, strašidelný vzhľad! Neodolateľné, zábavné a neskutočne chutné – dokonalá pochúťka na halloweensky večer.</p><span class="only">len na Halloween</span></div></li>
       </ul>
     </div>
   </section>
@@ -353,7 +363,7 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
         <p>Predajňu nemáme. Pečieme len na objednávku, preto je všetko čerstvé.</p>
       </div>
       <ol class="steps">
-        <li><h3>Zavolajte alebo napíšte</h3><p>Na 0902 644 206 (aj WhatsApp) alebo správou na Instagram či Facebook.</p></li>
+        <li><h3>Zavolajte alebo napíšte</h3><p>Na 0902 644 206 (aj WhatsApp), e-mailom na objednavky@moodies.sk alebo správou na Instagram či Facebook.</p></li>
         <li><h3>Povedzte, čo chcete</h3><p>Druh, množstvo a&nbsp;kedy to potrebujete.</p></li>
         <li><h3>Prevezmite si to</h3><p>Osobne po dohode alebo vám to privezieme po Banskej Bystrici.</p></li>
       </ol>
@@ -370,6 +380,7 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
       <div class="channels">
         <a class="ch" href="tel:+421902644206"><span class="ic"><svg><use href="#i-tel"/></svg></span><div><small>Telefón</small><span>0902 644 206</span></div></a>
         <a class="ch wa" href="https://wa.me/421902644206?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5"><span class="ic"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><span>0902 644 206</span></div></a>
+        <a class="ch mail" href="mailto:objednavky@moodies.sk?subject=Objedn%C3%A1vka"><span class="ic"><svg><use href="#i-mail"/></svg></span><div><small>E-mail</small><span>objednavky@moodies.sk</span></div></a>
         <a class="ch" href="https://www.instagram.com/moodies.sk/" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><div><small>Instagram</small><span>moodies.sk</span></div></a>
         <a class="ch" href="https://www.facebook.com/moodies.sk" rel="noopener"><span class="ic"><svg><use href="#i-fb"/></svg></span><div><small>Facebook</small><span>moodies.sk</span></div></a>
       </div>
