@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moodies – ručne pečené cookies a koláčiky z Banskej Bystrice</title>
-<meta name="description" content="Ručne pečené cookies a vianočné koláčiky z Banskej Bystrice. Cenník a objednávky na telefóne a WhatsAppe 0902 644 206 alebo na Instagrame moodies.sk.">
+<meta name="description" content="Ručne pečené cookies a vianočné koláčiky z Banskej Bystrice. Cenník a objednávky na telefóne a WhatsAppe 0951 959 528 alebo na Instagrame moodies.sk.">
 <meta name="theme-color" content="#f8f5f0">
 <link rel="canonical" href="https://www.moodies.sk/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="sk_SK">
 <meta property="og:site_name" content="Moodies">
 <meta property="og:title" content="Moodies – ručne pečené cookies a koláčiky">
-<meta property="og:description" content="Cenník a objednávky na telefóne 0902 644 206. E-shop pripravujeme.">
+<meta property="og:description" content="Cenník a objednávky na telefóne 0951 959 528. E-shop pripravujeme.">
 <meta property="og:url" content="https://www.moodies.sk/">
 <meta property="og:image" content="https://www.moodies.sk/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   "url": "https://www.moodies.sk/",
   "logo": "https://www.moodies.sk/img/logo.svg",
   "image": "https://www.moodies.sk/img/og.jpg",
-  "telephone": "+421902644206",
+  "telephone": "+421951959528",
   "email": "objednavky@moodies.sk",
   "address": {"@type": "PostalAddress", "addressLocality": "Banská Bystrica", "addressCountry": "SK"},
   "sameAs": ["https://www.instagram.com/moodies.sk/", "https://www.facebook.com/moodies.sk"],
@@ -79,7 +79,11 @@ header nav a:hover::after{transform:scaleX(1)}
 .hero .wrap{max-width:900px}
 .hero h1{font-size:clamp(34px,4.2vw,48px);margin-bottom:14px;text-wrap:balance}
 .hero h1 em{display:block;font-style:italic;color:var(--rose)}
-.hero .lead{font-size:18px;margin-bottom:6px;color:var(--muted);max-width:32em;margin-left:auto;margin-right:auto}
+.hero .lead{font-size:16px;font-weight:600;margin-bottom:6px;text-wrap:balance;color:var(--olive);max-width:32em;margin-left:auto;margin-right:auto}
+.intro{max-width:40em;margin:8px auto 22px;font-size:17.5px;line-height:1.65;color:var(--muted);text-wrap:pretty}
+.intro p{margin:0 0 14px}
+.intro .sign{margin:20px 0 0;font:italic 20px/1.3 var(--serif);color:var(--ink)}
+.intro .sign span{display:block;margin-top:4px;font:normal 34px/1.1 "Snell Roundhand","Segoe Script","Brush Script MT",cursive;color:var(--rose-d)}
 .pill{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:14px 26px;border-radius:999px;background:var(--olive-m);color:#fff;text-decoration:none;font-weight:600;font-size:16px;transition:background .2s,transform .2s}
 .pill:hover{background:var(--olive);color:#fff;transform:translateY(-2px)}
 .pill svg{width:18px;height:18px}
@@ -140,9 +144,10 @@ section{padding:88px 0}
 .kinds .t{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
 .kinds b{display:block;font:24px/1.2 var(--serif);font-weight:normal;margin-bottom:4px}
 .kinds em{display:block;font:italic 16px/1.35 var(--serif);color:var(--rose-d)}
-.kinds p{margin:12px 0 16px;font-size:15px;line-height:1.6;color:var(--muted)}
-.kinds span{align-self:flex-start;margin-top:auto;font-size:13px;font-weight:600;color:var(--rose-d);background:var(--rose-l);border-radius:999px;padding:4px 10px}
+.kinds p{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+.kinds span{align-self:flex-start;margin:6px 0 10px;font-size:13px;font-weight:600;color:var(--rose-d);background:var(--rose-l);border-radius:999px;padding:4px 10px}
 .kinds span.only{background:var(--olive-l);color:var(--olive)}
+.kinds span.none{background:var(--bg);color:var(--muted);font-weight:500}
 
 /* ako objednať */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
@@ -200,7 +205,9 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
   .strip::-webkit-scrollbar{display:none}
   .strip img{width:40%;flex:0 0 40%;scroll-snap-align:start}
   .hero{padding:40px 0 56px}
-  .hero .lead{font-size:18px}
+  .hero .lead{font-size:15.5px}
+  .intro{font-size:16.5px;text-align:left}
+  .intro .sign{text-align:center}
   section{padding:60px 0}
   .head{margin-bottom:32px}
   .offer .in{padding:26px 20px 24px}
@@ -277,7 +284,13 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
       <div>
         <span class="kicker">Vitajte vo svete Moodies</span>
         <h1 id="h1">Ručne pečené cookies a&nbsp;koláčiky <em>z&nbsp;Banskej Bystrice</em></h1>
-        <p class="lead">Pečieme z&nbsp;pravého masla a&nbsp;belgickej čokolády. E-shop pripravujeme, zatiaľ objednávajte telefonicky alebo správou.</p>
+        <div class="intro">
+          <p>V&nbsp;Moodies veríme, že skutočne dobré cookies začínajú poctivými surovinami a&nbsp;remeselnou starostlivosťou. Sme remeselná pekáreň, ktorá pre vás s&nbsp;láskou vyrába cookies a&nbsp;sušienky na maslovom základe – ručne vyrábané, bez kompromisov v&nbsp;kvalite.</p>
+          <p>Každá cookies je pripravená ručne s&nbsp;dôrazom na detail a&nbsp;čerstvosť, pečená zo starostlivo vybraných surovín – pravého masla, kvalitného melasového cukru, belgickej čokolády, košer orechov, nesíreného sušeného ovocia a&nbsp;lyofilizovaného ovocia. Moodies Cookies nesie v&nbsp;sebe odkaz poctivej práce a&nbsp;lásky k&nbsp;detailu.</p>
+          <p>Je to chuť, ktorú spoznáte na prvé zahryznutie – prirodzená, plná a&nbsp;nezameniteľná.</p>
+          <p class="sign">Lebo na tom, čo jeme, záleží.<span>Moodies</span></p>
+        </div>
+        <p class="lead">E-shop pripravujeme, zatiaľ objednávajte telefonicky, e-mailom alebo správou.</p>
         <a class="pill" href="#cennik">Pozrieť cenník <svg><use href="#i-down"/></svg></a>
       </div>
     </div>
@@ -339,30 +352,27 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
             <div class="price list"><span class="w">80 g</span><span class="n">s plnkou alebo bez</span><ul class="pl"><li><span>8 kusov</span><b>20,00 €</b></li></ul></div>
             <div class="price list"><span class="w">60 g</span><span class="n">len bez plnky</span><ul class="pl"><li><span>8 kusov</span><b>16,00 €</b></li></ul></div>
           </div>
-          <p class="note">Plnku si vyberiete pri 80 g a 120 g. Ostatné druhy sú bez plnky.</p>
+          <p class="note">♥ Plnku si vyberiete pri 80 g a 120 g. Ostatné druhy sú bez plnky.</p>
         </div>
       </article>
 
       <div class="kinds-head">
         <h3>Druhy cookies</h3>
-        <p>15 chutí, v balení ich môžete kombinovať</p>
+        <p>12 chutí, v balení ich môžete kombinovať</p>
       </div>
       <ul class="kinds">
-        <li><img src="img/cookies/pistaciova.webp" alt="Pistáciové cookies v stohu" width="600" height="600" loading="lazy"><div class="t"><b>Pistáciová</b><em>zelené zlato v lahodnom prevedení</em><p>Bohaté vanilkové cookies, v ktorých sa ukrývajú chrumkavé kúsky pistácií a lahodná biela belgická čokoláda. No skutočný zážitok prichádza v momente, keď sa do nich zahryznete – vo vnútri vás čaká nálož čistého pistáciového krému, ktorý sa rozplýva na jazyku. Oriešková chuť pistácií v spojení s čokoládou vytvára dokonalú harmóniu, ktorú si zamilujú deti aj dospelí.</p><span>aj s plnkou: pistáciový krém</span></div></li>
-        <li><img src="img/cookies/orieskovo-karamelova.webp" alt="Orieškovo-karamelová cookie s vlašskými orechmi" width="600" height="600" loading="lazy"><div class="t"><b>Orieškovo-karamelová</b><em>láska na prvé zahryznutie</em><p>Mega chrumkavé vanilkové cookies, v ktorých sa snúbia vlašské orechy a horká belgická čokoláda, plnené sladkým domácim karamelom. A aby toho nebolo málo, navrch sme pridali kvapku karamelu a chrumkavé pečené orechy. Každé sústo je dokonalým spojením orechovej chrumkavosti, čokoládovej intenzity a karamelovej jemnosti – jednoducho láska na prvé zahryznutie!</p><span>aj s plnkou: domáci karamel</span></div></li>
-        <li><img src="img/cookies/amaretto.webp" alt="Amaretto cookies s amaretto sušienkou navrchu" width="600" height="600" loading="lazy"><div class="t"><b>Amaretto</b><em>dokonalý duet mandlí a horkej čokolády</em><p>Lahodné vanilkové cookies, ktoré spájajú eleganciu mandlí, krehkosť talianskych amaretto sušienok a intenzitu horkej belgickej čokolády. Ich srdce ukrýva jemný mandľový krém, zatiaľ čo povrch zdobia chrumkavé pečené mandle. Dokonalá harmónia chutí, ktorá sa nádherne dopĺňa so šálkou pravého talianskeho espressa – no rovnako si ich vychutnáte aj bez nej.</p><span>aj s plnkou: mandľový krém</span></div></li>
-        <li><img src="img/cookies/raffaello.webp" alt="Stoh Raffaello cookies, horné rozlomené s kokosovou plnkou" width="600" height="600" loading="lazy"><div class="t"><b>Raffaello</b><em>krémová elegancia v každom kúsku</em><p>Predstavte si obrovské vanilkové cookies, ktoré sú plné chrumkavých mandlí, lahodnej bielej belgickej čokolády a voňavého kokosu. A keď sa do nich zahryznete, čaká vás bohaté kokosové maslové srdce, ktoré sa rozplýva na jazyku. Exkluzívna kombinácia chutí, ktorá vás prenesie do sveta jemnej elegancie a sladkého pôžitku.</p><span>aj s plnkou: kokosové maslo</span></div></li>
-        <li><img src="img/cookies/red-velvet.webp" alt="Stoh red velvet cookies prekladaných papierom" width="600" height="600" loading="lazy"><div class="t"><b>Red velvet</b><em>exkluzívna lahôdka s neodolateľnou krémovosťou</em><p>Naša maslová červená cookies je výnimočným zážitkom pre všetkých milovníkov jemných, krémových dezertov. Dekadentné cesto plné belgickej bielej čokolády ukrýva v strede lahodnú náplň z krémového syra, ktorá dokonale vyvažuje sladkosť sušienky. Kombinácia bohatého kakaového základu, jemného syra a krémovej bielej čokolády vytvára chuťovú harmóniu, ktorej neodoláte.</p><span>aj s plnkou: krémový syr</span></div></li>
-        <li><img src="img/cookies/mrkvovo-orieskova.webp" alt="Rozlomená mrkvovo-oriešková cookie s plnkou" width="600" height="600" loading="lazy"><div class="t"><b>Mrkvovo-oriešková</b><em>lahodný zážitok v každom súste</em><p>Táto úžasná, vláčna cookies je plná jemnej, sladkej chuti mrkvy, chrumkavých vlašských orechov a bielej čokolády. Cejlónska škorica pridáva dotyk tepla a zaujímavej hĺbky. Tradičná chuť mrkvového koláča ukrytá v našich výnimočných cookies, ktoré vás prekvapia bohatou a lahodnou chuťou. Kombinácia mrkvy a orechov je ideálnym spôsobom, ako si vychutnať sladký moment počas dňa.</p><span>aj s plnkou</span></div></li>
-        <li><img src="img/cookies/arasidovo-cokoladova.webp" alt="Rozlomená čokoládová cookie s arašidovým maslom" width="600" height="600" loading="lazy"><div class="t"><b>Arašidovo-čokoládová</b><em>čokoládový raj s arašidovým prekvapením</em><p>Tieto lahodné čokoládové maslové cookies sú plné mliečnej belgickej čokolády a naplnené krémovým arašidovým maslom. Dekadentné čokoládové cesto v spojení s intenzívnou mliečnou čokoládou a jemnými špirálami arašidového masla vám prinesie to najlepšie z oboch svetov – čokolády a arašidov. Perfektná voľba pre každého milovníka čokolády, ktorý si chce dopriať sladké potešenie.</p><span class="only">len s plnkou: arašidové maslo</span></div></li>
-        <li><img src="img/cookies/jablkovo-skoricova.webp" alt="Stoh jablkovo-škoricových cookies pri pohári mlieka" width="600" height="600" loading="lazy"><div class="t"><b>Jablkovo-škoricová</b><em>škoricový sen plný pečených jabĺk</em><p>Jemné maslové cookies plné kúskov škoricových sušienok, bielej belgickej čokolády a obohatené o cejlónsku škoricu. Tieto cookies sú naplnené lahodným pečeným jablkom so škoricou, ktoré vytvára dokonalú rovnováhu medzi ovocím a korením. Dozdobené trblietavým posypom škoricového cukru – maslové, voňavé a plné chutí, ktoré pripomínajú babičkinu záhradu.</p><span class="only">len s plnkou: pečené jablko</span></div></li>
-        <li><img src="img/cookies/jahodova.webp" alt="Jahodové cookies s lyofilizovanými jahodami" width="600" height="600" loading="lazy"><div class="t"><b>Jahodová</b><em>chuť leta v každom súste</em><p>Úžasné maslové cookies plné voňavých lyofilizovaných jahôd vám prinesú pocit, akoby ste si práve odhryzli čerstvú jahodu zo záhrady. Spojenie jemnej bielej čokolády, krémového syra a šťavnatej jahodovej chuti pripomína lahodný jahodový džem so smotanovým nádychom. Každé sústo je mäkké, ovocné a sladké – ako letné popoludnie na vidieku.</p></div></li>
-        <li><img src="img/cookies/oreo.webp" alt="Oreo cookies, jedna rozlomená" width="600" height="600" loading="lazy"><div class="t"><b>Oreo</b><em>splnený Oreo sen</em><p>Lahodná vanilková cookies preplnená chrumkavými kúskami Oreo sušienok a bielou belgickou čokoládou. Každé sústo je dokonalou kombináciou jemnosti, chrumkavosti a krémovej čokoládovej sladkosti. Extra plná, voňavá a neodolateľná – so šálkou mlieka tvoria nerozlučnú dvojicu!</p></div></li>
-        <li><img src="img/cookies/triple-choco.webp" alt="Stoh triple choco cookies pri fľaši mlieka" width="600" height="600" loading="lazy"><div class="t"><b>Triple choco</b><em>trojitá dávka čokoládového potešenia</em><p>Jedna cookies, tri druhy čokolády a dokonalá harmónia chutí. Bohaté kakaové cesto je doslova plné kúskov bielej, mliečnej a horkej belgickej čokolády, ktoré sa rozplývajú pri každom zahryznutí. Jemné, maslové a neodolateľne čokoládové – toto je sen pre každého milovníka čokolády. Jedno sústo vám určite nebude stačiť!</p></div></li>
-        <li><img src="img/cookies/mramor.webp" alt="Rozlomená mramorová cookie z vanilkového a čokoládového cesta" width="600" height="600" loading="lazy"><div class="t"><b>Mramor</b><em>dvojitá čokoládová dokonalosť v jednej cookie</em><p>Nechajte sa uniesť kombináciou vanilkového maslového cesta plného horkej čokolády a čokoládového cesta s kúskami bielej a mliečnej čokolády. Táto cookies spája to najlepšie z oboch svetov – jemnú vanilkovú sladkosť a intenzívnu čokoládovú dekadenciu. Každé sústo je dokonale vyvážené pre všetkých, ktorí milujú bohatú, vrstvenú chuť pravej čokolády.</p></div></li>
-        <li><img src="img/cookies/brusnicovo-ovsena.webp" alt="Stoh brusnicovo-ovsených cookies" width="600" height="600" loading="lazy"><div class="t"><b>Brusnicovo-ovsená</b><em>skvostná harmónia chutí a textúr</em><p>Tieto obrovské cookies sú naplnené jemnými ovsenými vločkami, sušenými brusnicami, pekanovými orechmi a bielou čokoládou. Zlatohnedé ovsené vločky vytvárajú chrumkavý povrch, zatiaľ čo vnútro je mäkké a plné pečených brusníc, bielej čokolády a chrumkavých pekanov. Maslové, bohaté a očarujúce – spojenie sladkých brusníc, jemnej bielej čokolády a chrumkavých orechov ponúka jedinečný chuťový zážitok.</p></div></li>
-        <li><img src="img/cookies/party.webp" alt="Party cookies s farebnými lentilkami a marshmallow" width="600" height="600" loading="lazy"><div class="t"><b>Party</b><em>farby dúhy, sladkosť a radosť v každom súste!</em><p>Obrovská maslová cookies plná farebných lentiliek, ktoré vám vyčaria úsmev na tvári. Každé sústo je kombináciou jemného cesta, mliečnej čokolády a ťahavého marshmallow, ktorý dodáva tú pravú sladkú bodku. Chrumkavé, hravé a neskutočne lahodné – presne také, aké majú byť cookies na každú skvelú párty!</p></div></li>
-        <li><img src="img/cookies/monster.webp" alt="Zelené monster cookies s očami a kúskami Oreo" width="600" height="600" loading="lazy"><div class="t"><b>Monster</b><em>Halloweenska špecialita, ktorá vás dostane!</em><p>Tieto limitované Halloween cookies sú plné prekvapení! Maslové cesto, naše mini domáce cookies, chrumkavé Oreo sušienky a lahodná biela a mliečna čokoláda vytvárajú dokonalú kombináciu chutí. No to najlepšie? Svietiace oči, ktoré dodávajú každej cookies hravý, strašidelný vzhľad! Neodolateľné, zábavné a neskutočne chutné – dokonalá pochúťka na halloweensky večer.</p><span class="only">len na Halloween</span></div></li>
+        <li><img src="img/cookies/pistaciova.webp" alt="Pistáciové cookies v stohu" width="600" height="600" loading="lazy"><div class="t"><b>Pistáciová</b><span>♥ aj s plnkou: pistáciový krém</span><em>zelené zlato v lahodnom prevedení</em><p>Bohaté vanilkové cookies, v ktorých sa ukrývajú chrumkavé kúsky pistácií a lahodná biela belgická čokoláda. No skutočný zážitok prichádza v momente, keď sa do nich zahryznete – vo vnútri vás čaká nálož čistého pistáciového krému, ktorý sa rozplýva na jazyku. Oriešková chuť pistácií v spojení s čokoládou vytvára dokonalú harmóniu, ktorú si zamilujú deti aj dospelí.</p></div></li>
+        <li><img src="img/cookies/orieskovo-karamelova.webp" alt="Orieškovo-karamelová cookie s vlašskými orechmi" width="600" height="600" loading="lazy"><div class="t"><b>Orieškovo-karamelová</b><span>♥ aj s plnkou: domáci karamel</span><em>láska na prvé zahryznutie</em><p>Mega chrumkavé vanilkové cookies, v ktorých sa snúbia vlašské orechy a horká belgická čokoláda, plnené sladkým domácim karamelom. A aby toho nebolo málo, navrch sme pridali kvapku karamelu a chrumkavé pečené orechy. Každé sústo je dokonalým spojením orechovej chrumkavosti, čokoládovej intenzity a karamelovej jemnosti – jednoducho láska na prvé zahryznutie!</p></div></li>
+        <li><img src="img/cookies/amaretto.webp" alt="Amaretto cookies s amaretto sušienkou navrchu" width="600" height="600" loading="lazy"><div class="t"><b>Amaretto</b><span>♥ aj s plnkou: mandľový krém</span><em>dokonalý duet mandlí a horkej čokolády</em><p>Lahodné vanilkové cookies, ktoré spájajú eleganciu mandlí, krehkosť talianskych amaretto sušienok a intenzitu horkej belgickej čokolády. Ich srdce ukrýva jemný mandľový krém, zatiaľ čo povrch zdobia chrumkavé pečené mandle. Dokonalá harmónia chutí, ktorá sa nádherne dopĺňa so šálkou pravého talianskeho espressa – no rovnako si ich vychutnáte aj bez nej.</p></div></li>
+        <li><img src="img/cookies/raffaello.webp" alt="Stoh Raffaello cookies, horné rozlomené s kokosovou plnkou" width="600" height="600" loading="lazy"><div class="t"><b>Raffaello</b><span>♥ aj s plnkou: kokosové maslo</span><em>krémová elegancia v každom kúsku</em><p>Predstavte si obrovské vanilkové cookies, ktoré sú plné chrumkavých mandlí, lahodnej bielej belgickej čokolády a voňavého kokosu. A keď sa do nich zahryznete, čaká vás bohaté kokosové maslové srdce, ktoré sa rozplýva na jazyku. Exkluzívna kombinácia chutí, ktorá vás prenesie do sveta jemnej elegancie a sladkého pôžitku.</p></div></li>
+        <li><img src="img/cookies/red-velvet.webp" alt="Stoh red velvet cookies prekladaných papierom" width="600" height="600" loading="lazy"><div class="t"><b>Red velvet</b><span>♥ aj s plnkou: krémový syr</span><em>exkluzívna lahôdka s neodolateľnou krémovosťou</em><p>Naša maslová červená cookies je výnimočným zážitkom pre všetkých milovníkov jemných, krémových dezertov. Dekadentné cesto plné belgickej bielej čokolády ukrýva v strede lahodnú náplň z krémového syra, ktorá dokonale vyvažuje sladkosť sušienky. Kombinácia bohatého kakaového základu, jemného syra a krémovej bielej čokolády vytvára chuťovú harmóniu, ktorej neodoláte.</p></div></li>
+        <li><img src="img/cookies/arasidovo-cokoladova.webp" alt="Rozlomená čokoládová cookie s arašidovým maslom" width="600" height="600" loading="lazy"><div class="t"><b>Arašidovo-čokoládová</b><span class="only">♥ len s plnkou: arašidové maslo</span><em>čokoládový raj s arašidovým prekvapením</em><p>Tieto lahodné čokoládové maslové cookies sú plné mliečnej belgickej čokolády a naplnené krémovým arašidovým maslom. Dekadentné čokoládové cesto v spojení s intenzívnou mliečnou čokoládou a jemnými špirálami arašidového masla vám prinesie to najlepšie z oboch svetov – čokolády a arašidov. Perfektná voľba pre každého milovníka čokolády, ktorý si chce dopriať sladké potešenie.</p></div></li>
+        <li><img src="img/cookies/jahodova.webp" alt="Jahodové cookies s lyofilizovanými jahodami" width="600" height="600" loading="lazy"><div class="t"><b>Jahodová</b><span class="none">bez plnky</span><em>chuť leta v každom súste</em><p>Úžasné maslové cookies plné voňavých lyofilizovaných jahôd vám prinesú pocit, akoby ste si práve odhryzli čerstvú jahodu zo záhrady. Spojenie jemnej bielej čokolády, krémového syra a šťavnatej jahodovej chuti pripomína lahodný jahodový džem so smotanovým nádychom. Každé sústo je mäkké, ovocné a sladké – ako letné popoludnie na vidieku.</p></div></li>
+        <li><img src="img/cookies/oreo.webp" alt="Oreo cookies, jedna rozlomená" width="600" height="600" loading="lazy"><div class="t"><b>Oreo</b><span class="none">bez plnky</span><em>splnený Oreo sen</em><p>Lahodná vanilková cookies preplnená chrumkavými kúskami Oreo sušienok a bielou belgickou čokoládou. Každé sústo je dokonalou kombináciou jemnosti, chrumkavosti a krémovej čokoládovej sladkosti. Extra plná, voňavá a neodolateľná – so šálkou mlieka tvoria nerozlučnú dvojicu!</p></div></li>
+        <li><img src="img/cookies/triple-choco.webp" alt="Stoh triple choco cookies pri fľaši mlieka" width="600" height="600" loading="lazy"><div class="t"><b>Triple choco</b><span class="none">bez plnky</span><em>trojitá dávka čokoládového potešenia</em><p>Jedna cookies, tri druhy čokolády a dokonalá harmónia chutí. Bohaté kakaové cesto je doslova plné kúskov bielej, mliečnej a horkej belgickej čokolády, ktoré sa rozplývajú pri každom zahryznutí. Jemné, maslové a neodolateľne čokoládové – toto je sen pre každého milovníka čokolády. Jedno sústo vám určite nebude stačiť!</p></div></li>
+        <li><img src="img/cookies/mramor.webp" alt="Rozlomená mramorová cookie z vanilkového a čokoládového cesta" width="600" height="600" loading="lazy"><div class="t"><b>Mramor</b><span class="none">bez plnky</span><em>dvojitá čokoládová dokonalosť v jednej cookie</em><p>Nechajte sa uniesť kombináciou vanilkového maslového cesta plného horkej čokolády a čokoládového cesta s kúskami bielej a mliečnej čokolády. Táto cookies spája to najlepšie z oboch svetov – jemnú vanilkovú sladkosť a intenzívnu čokoládovú dekadenciu. Každé sústo je dokonale vyvážené pre všetkých, ktorí milujú bohatú, vrstvenú chuť pravej čokolády.</p></div></li>
+        <li><img src="img/cookies/brusnicovo-ovsena.webp" alt="Stoh brusnicovo-ovsených cookies" width="600" height="600" loading="lazy"><div class="t"><b>Brusnicovo-ovsená</b><span class="none">bez plnky</span><em>skvostná harmónia chutí a textúr</em><p>Tieto obrovské cookies sú naplnené jemnými ovsenými vločkami, sušenými brusnicami, pekanovými orechmi a bielou čokoládou. Zlatohnedé ovsené vločky vytvárajú chrumkavý povrch, zatiaľ čo vnútro je mäkké a plné pečených brusníc, bielej čokolády a chrumkavých pekanov. Maslové, bohaté a očarujúce – spojenie sladkých brusníc, jemnej bielej čokolády a chrumkavých orechov ponúka jedinečný chuťový zážitok.</p></div></li>
+        <li><img src="img/cookies/party.webp" alt="Party cookies s farebnými lentilkami a marshmallow" width="600" height="600" loading="lazy"><div class="t"><b>Party</b><span class="none">bez plnky</span><em>farby dúhy, sladkosť a radosť v každom súste!</em><p>Obrovská maslová cookies plná farebných lentiliek, ktoré vám vyčaria úsmev na tvári. Každé sústo je kombináciou jemného cesta, mliečnej čokolády a ťahavého marshmallow, ktorý dodáva tú pravú sladkú bodku. Chrumkavé, hravé a neskutočne lahodné – presne také, aké majú byť cookies na každú skvelú párty!</p></div></li>
       </ul>
     </div>
   </section>
@@ -375,7 +385,7 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
         <p>Predajňu nemáme. Pečieme len na objednávku, preto je všetko čerstvé.</p>
       </div>
       <ol class="steps">
-        <li><h3>Zavolajte alebo napíšte</h3><p>Na 0902 644 206 (aj WhatsApp), e-mailom na objednavky@moodies.sk alebo správou na Instagram či Facebook.</p></li>
+        <li><h3>Zavolajte alebo napíšte</h3><p>Na 0951 959 528 (aj WhatsApp), e-mailom na objednavky@moodies.sk alebo správou na Instagram či Facebook.</p></li>
         <li><h3>Povedzte, čo chcete</h3><p>Druh, množstvo a&nbsp;kedy to potrebujete.</p></li>
         <li><h3>Prevezmite si to</h3><p>Osobne po dohode alebo vám to privezieme po Banskej Bystrici.</p></li>
       </ol>
@@ -390,8 +400,8 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
         <p>Najrýchlejšie je zavolať alebo napísať na WhatsApp.</p>
       </div>
       <div class="channels">
-        <a class="ch" href="tel:+421902644206"><span class="ic"><svg><use href="#i-tel"/></svg></span><div><small>Telefón</small><span>0902 644 206</span></div></a>
-        <a class="ch wa" href="https://wa.me/421902644206?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5"><span class="ic"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><span>0902 644 206</span></div></a>
+        <a class="ch" href="tel:+421951959528"><span class="ic"><svg><use href="#i-tel"/></svg></span><div><small>Telefón</small><span>0951 959 528</span></div></a>
+        <a class="ch wa" href="https://wa.me/421951959528?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5"><span class="ic"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><span>0951 959 528</span></div></a>
         <a class="ch mail" href="mailto:objednavky@moodies.sk?subject=Objedn%C3%A1vka"><span class="ic"><svg><use href="#i-mail"/></svg></span><div><small>E-mail</small><span>objednavky@moodies.sk</span></div></a>
         <a class="ch" href="https://www.instagram.com/moodies.sk/" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><div><small>Instagram</small><span>moodies.sk</span></div></a>
         <a class="ch" href="https://www.facebook.com/moodies.sk" rel="noopener"><span class="ic"><svg><use href="#i-fb"/></svg></span><div><small>Facebook</small><span>moodies.sk</span></div></a>
@@ -407,8 +417,8 @@ footer .quote{font:italic 26px/1.3 var(--serif);color:var(--rose);margin-bottom:
 </footer>
 
 <div class="callbar">
-  <a class="btn btn-main" href="tel:+421902644206"><svg><use href="#i-tel"/></svg>Zavolať<span class="num">&nbsp;0902 644 206</span></a>
-  <a class="btn btn-wa" href="https://wa.me/421902644206?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn-main" href="tel:+421951959528"><svg><use href="#i-tel"/></svg>Zavolať<span class="num">&nbsp;0951 959 528</span></a>
+  <a class="btn btn-wa" href="https://wa.me/421951959528?text=Dobr%C3%BD%20de%C5%88%2C%20chcem%20si%20objedna%C5%A5"><svg><use href="#i-wa"/></svg>WhatsApp</a>
   <a class="btn btn-alt" href="https://ig.me/m/moodies.sk"><svg><use href="#i-ig"/></svg>Instagram</a>
   <a class="btn btn-alt" href="mailto:objednavky@moodies.sk?subject=Objedn%C3%A1vka"><svg><use href="#i-mail"/></svg>E-mail</a>
 </div>
